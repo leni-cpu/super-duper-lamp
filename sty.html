@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <title>Document</title>
+</head>
+<body>
+  <button onclick="check()">Check</button>
+  <p id="output"></p>
+  <script>
+    function check(){
+      let company = {
+        Alex: [30000, 5000, -2000],
+        John: [40000, 0, -5000],
+        Mary: [50000, 10000, -8000]
+      };
+      let result = '';
+    
+      for(let employee in company){
+        let employeeData = company[employee];
+        let totalSalary = 0;
+        for(let i = 0; i < employeeData.length; i++){
+          totalSalary += employeeData[i];
+        }
+        result += "<strong>" + employee + " :</strong> " + employeeData + "<br>";
+        if(totalSalary < 40000){
+          result += "<span style='color:red;'>  total: " + totalSalary +"</span>" +"<br>";
+        }else{
+          result += "<span style='color:green;'>  total: " + totalSalary +"</span>" +"<br>";
+        }
+      }
+      
+      let totalSalaryCompany = 0;
+      for(let [employee, employeeData] of Object.entries(company)){
+        totalSalaryCompany += employeeData.reduce((a, b) => a + b, 0);
+      }
+      
+      result += "<strong>Total Salary Company: " + totalSalaryCompany + "</strong>";
+      document.getElementById("output").innerHTML = result;
+
+      let toatalDeductions = 0; 
+      for(let employee in company){
+        let employeesData = company[employee];
+        toatalDeductions += Math.abs(employeesData[2]);
+        result += "<br><strong>Total Deductions Company: " + toatalDeductions + "</strong>";
+        document.getElementById("output").innerHTML = result;
+      }
+
+      let netExpense = totalSalaryCompany - toatalDeductions;
+      result += "<br><strong>Net Expense Company: " + netExpense + "</strong>";
+      document.getElementById("output").innerHTML = result;
+
+    }
+  </script>
+</body>
+</html>

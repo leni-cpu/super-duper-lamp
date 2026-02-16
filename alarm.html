@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Alarm Clock</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        #time {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .alarm-status {
+            font-size: 20px;
+            color: #666;
+            margin-top: 20px;
+        }
+        
+        .alarm-ring {
+            color: #ff6b6b;
+            font-weight: bold;
+            animation: blink 0.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Alarm Clock</h1>
+        <div id="time">00:00:00</div>
+        <div class="alarm-status" id="status">Alarm set for 06:00</div>
+    </div>
+    
+    <audio id="alarmAudio" src="file:///C:/Users/mcmuc/Downloads/mixkit-vintage-warning-alarm-990.wav"></audio>
+
+    <script>
+    
+        function displayTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+            
+
+            if (hours === '11' && minutes === '34' && seconds === '00') {
+                triggerAlarm();
+            }
+        }
+        
+    
+        function triggerAlarm() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = '<div class="alarm-ring">🔔 ALARM RINGING! 🔔</div>';
+            
+        
+            playAlarmSound();
+        }
+        
+
+        function playAlarmSound() {
+            const audio = document.getElementById('alarmAudio');
+            audio.currentTime = 0;
+            audio.loop = false;
+        
+            audio.play();
+            
+            setTimeout(() => {
+                audio.pause();
+                audio.currentTime = 0;
+            }, 60000);
+        }
+        
+
+        setInterval(displayTime, 1000);
+        
+
+        displayTime();
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legends</title>
+    <style>
+        #form-wrap{ position:relative; width:360px; padding:18px; }
+        input{ display:block; width:100%; padding:8px 10px; margin:8px 0; }
+        #submit-btn{ position:absolute; left:50%; transform:translateX(-50%); transition: left 0.18s ease, transform 0.18s ease; padding:10px 16px; }
+        #submit-btn.left{ left:8px; transform:translateX(0); }
+        #submit-btn.right{ left:calc(100% - 108px); transform:translateX(0); }
+    </style>
+</head>
+<body>
+    <h1>legend form</h1>
+    <div id="form-wrap">
+        <p><input type="text" id="name" placeholder="name"></p>
+        <p><input type="password" id="password" placeholder="password"></p>
+        <button id="submit-btn" onclick="login()">Submit</button>
+    </div>
+
+    <script>
+        const nameEl = document.getElementById('name');
+        const passEl = document.getElementById('password');
+        const btn = document.getElementById('submit-btn');
+        const wrap = document.getElementById('form-wrap');
+        let lastToggle = 0;
+
+        function inputsEmpty(){
+            return !nameEl.value.trim() || !passEl.value.trim();
+        }
+
+        document.addEventListener('mousemove', (e)=>{
+        
+            if (!inputsEmpty()){
+                btn.classList.remove('left','right');
+                btn.style.left='50%';
+                btn.style.transform='translateX(-50%)';
+                return;
+            }
+
+            const now = Date.now();
+            if (now - lastToggle < 220) return; 
+
+            const rect = btn.getBoundingClientRect();
+            const dx = e.clientX - (rect.left + rect.width/2);
+            const dy = e.clientY - (rect.top + rect.height/2);
+            const dist = Math.hypot(dx, dy);
+
+            
+            if (dist < 110){
+                if (btn.classList.contains('left')){
+                    btn.classList.remove('left'); btn.classList.add('right');
+                } else if (btn.classList.contains('right')){
+                    btn.classList.remove('right'); btn.classList.add('left');
+                } else {
+                    
+                    const wrapRect = wrap.getBoundingClientRect();
+                    const centerX = wrapRect.left + wrapRect.width/2;
+                    if (e.clientX < centerX) btn.classList.add('right'); else btn.classList.add('left');
+                }
+                lastToggle = now;
+            }
+        });
+        nameEl.addEventListener('input', ()=>{ if (!inputsEmpty()){ btn.classList.remove('left','right'); btn.style.left='50%'; btn.style.transform='translateX(-50%)'; } });
+        passEl.addEventListener('input', ()=>{ if (!inputsEmpty()){ btn.classList.remove('left','right'); btn.style.left='50%'; btn.style.transform='translateX(-50%)'; } });
+
+        function login(){
+            if (inputsEmpty()){
+                btn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 260 });
+                return;
+            }
+            alert(`Logged in as ${nameEl.value.trim()}`);
+        }
+    </script>
+</body>
+</html>

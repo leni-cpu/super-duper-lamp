@@ -1,0 +1,23 @@
+<select id="select" onchange="displayImage()">
+    <option value="">Select Image</option>
+    <option value="image">Image</option>
+</select>
+
+<img id="images" alt="Image here" style="max-width: 300px; margin-top: 20px;">
+<script>
+    const map = {
+        image: "download (1).jpg"
+    };
+
+    function displayImage(){
+        const imageSelected = document.getElementById("select").value;
+        const image = document.getElementById("images");
+
+        if(imageSelected && map[imageSelected]){
+            image.src = map[imageSelected]
+        } else{
+            image.src = "";
+            image.alt = "nothing selected"
+        }
+    }
+</script>
